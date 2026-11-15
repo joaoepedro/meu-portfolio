@@ -100,9 +100,19 @@ export default function Projects() {
 }
 
 
-function ProjectCard({ project, featured = false }) {
+/**
+ * Card de um projeto (também usado na vitrine de delivery próprio, em Delivery.jsx).
+ * mensagem: texto do WhatsApp do botão "Quero…"; selo: rótulo acima da categoria no card em destaque.
+ */
+export function ProjectCard({
+  project,
+  featured = false,
+  mensagem,
+  rotuloQuero = 'Quero uma assim',
+  selo = 'Em destaque',
+}) {
   const quero = whatsappCom(
-    `Olá, João! Vi o projeto ${project.name} no seu portfólio e quero uma página assim para o meu negócio.`,
+    mensagem ?? `Olá, João! Vi o projeto ${project.name} no seu portfólio e quero uma página assim para o meu negócio.`,
   );
 
   return (
@@ -117,10 +127,10 @@ function ProjectCard({ project, featured = false }) {
       </div>
 
       <div className={`flex flex-1 flex-col px-5 pt-5 pb-[22px] md:px-6 md:pt-[22px] md:pb-6 ${featured ? 'lg:px-11 lg:py-10' : ''}`}>
-        {featured && (
+        {featured && selo && (
           <p className="mb-3 inline-flex items-center gap-2.5 font-mono text-[10.5px] tracking-[0.14em] uppercase md:mb-[18px] md:text-[11px]">
             <span aria-hidden="true" className="brilho relative h-[7px] w-[7px] rounded-full bg-acento" />
-            Em destaque
+            {selo}
           </p>
         )}
         <p className="font-mono text-[10.5px] tracking-[0.14em] text-noite-suave uppercase md:text-[11px]">{project.category}</p>
@@ -160,7 +170,7 @@ function ProjectCard({ project, featured = false }) {
             rel="noopener noreferrer"
             className="inline-flex h-[46px] items-center justify-center rounded-full border border-noite-suave px-3 whitespace-nowrap md:px-[18px] text-sm font-semibold transition-colors hover:bg-noite-texto hover:text-noite md:h-11"
           >
-            Quero uma assim
+            {rotuloQuero}
             <span className="sr-only"> (abre o WhatsApp)</span>
           </a>
         </div>
@@ -174,7 +184,11 @@ function BrowserFrame({ project, featured }) {
   const ref = useRef(null);
   const [duracao, setDuracao] = useState(15);
   const [rolando, setRolando] = useState(false);
+  const celular = useCelular();
+  const versaoCelular = celular && Boolean(project.imageCelular);
   const img = `/projetos/${project.image}-pagina`;
+  // proporção da tela do card (altura ÷ largura): 16:10 no computador, 3:4 em pé no celular
+  const proporcao = versaoCelular ? 4 / 3 : 0.625;
   const dominio = new URL(project.url).hostname;
 
   // Sem mouse (celular/tablet): rola sozinha enquanto a tela está bem visível
@@ -187,11 +201,11 @@ function BrowserFrame({ project, featured }) {
   }, []);
 
   // Páginas mais longas rolam por mais tempo: a velocidade fica igual em todos os cards.
-  // A tela do card tem proporção 16:10, então a página tem (altura/largura) ÷ 0,625 telas.
+  // A página tem (altura/largura) ÷ proporção da tela do card telas.
   const aoCarregar = (e) => {
     const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
     if (!w) return;
-    const telasParaDescer = h / w / 0.625 - 1;
+    const telasParaDescer = h / w / proporcao - 1;
     setDuracao(Math.max(6, telasParaDescer * SEGUNDOS_POR_TELA));
   };
 
@@ -217,9 +231,21 @@ function BrowserFrame({ project, featured }) {
         aria-label={`Abrir ${project.name} (nova aba)`}
         data-rolando={rolando || undefined}
         style={{ '--dur': `${duracao}s` }}
-        className="tela relative block aspect-[16/10] overflow-hidden"
+        className={`tela relative block overflow-hidden ${versaoCelular ? 'aspect-[3/4]' : 'aspect-[16/10]'}`}
       >
+        {versaoCelular ? (
+          <img
+            key="celular"
+            src={`/projetos/${project.imageCelular}-pagina-celular.jpg`}
+            loading="lazy"
+            decoding="async"
+            alt=""
+            onLoad={aoCarregar}
+            className="tela-img absolute inset-0 h-full w-full"
+          />
+        ) : (
         <img
+          key="computador"
           src={`${img}-720.webp`}
           srcSet={`${img}-720.webp 720w, ${img}-1200.webp 1200w`}
           sizes={
@@ -233,6 +259,7 @@ function BrowserFrame({ project, featured }) {
           onLoad={aoCarregar}
           className="tela-img absolute inset-0 h-full w-full"
         />
+        )}
       </a>
     </div>
   );

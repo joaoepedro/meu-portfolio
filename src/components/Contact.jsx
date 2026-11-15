@@ -24,7 +24,7 @@ export function IconeInstagram({ size = 17 }) {
 }
 
 /*
- * 04 · Contato — a "contracapa": fecha a página com a mesma moldura do hero,
+ * 05 · Contato — a "contracapa": fecha a página com a mesma moldura do hero,
  * o "jotap." grande com o ponto aceso e os dois caminhos (WhatsApp e Instagram).
  * O rodapé (Footer.jsx) vem logo abaixo e fecha a moldura.
  */
@@ -42,7 +42,7 @@ export default function Contact() {
         />
 
         <div className="relative flex justify-between text-left">
-          <p className="rotulo">— 04 · Contato</p>
+          <p className="rotulo">— 05 · Contato</p>
           <p aria-hidden="true" className="rotulo hidden md:block">
             Fim da edição Nº 01
           </p>

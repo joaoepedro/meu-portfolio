@@ -1,5 +1,5 @@
 // Seção "O que desenvolvo": cada serviço responde a um objetivo do cliente.
-// exemplos: ids de projetos da vitrine (data/projects.js), mostrados como link
+// exemplos: ids de projetos das vitrines (projects e deliveries em data/projects.js), mostrados como link
 // para a página no ar. Texto solto (sem id correspondente) aparece sem link.
 export const services = [
   {
@@ -11,10 +11,10 @@ export const services = [
   },
   {
     objetivo: 'receber pedidos sem comissão de app',
-    titulo: 'Cardápio online',
+    titulo: 'Delivery próprio',
     texto:
       'O cliente monta o pedido no carrinho, paga por Pix ou cartão no próprio site e o pedido chega pronto no seu WhatsApp. Com painel para acompanhar os pedidos e controlar os itens do cardápio.',
-    exemplos: [],
+    exemplos: ['fouet-studio'],
   },
   {
     objetivo: 'ser encontrado no Google',

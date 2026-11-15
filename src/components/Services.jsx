@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { services } from '../data/services';
-import { projects } from '../data/projects';
+import { projects, deliveries } from '../data/projects';
 import SectionTitle, { Suave, Acento } from './SectionTitle';
 import Reveal from './Reveal';
 import useCelular from './useCelular';
 
 /*
- * 02 · O que desenvolvo — cada serviço responde a um objetivo do cliente.
+ * 03 · O que desenvolvo — cada serviço responde a um objetivo do cliente.
  * Computador: duas colunas, "Você quer…" e "Eu entrego", tudo aberto.
  * Celular: lista que abre e fecha; o primeiro serviço começa aberto.
  */
@@ -17,7 +17,7 @@ function Exemplos({ ids }) {
     <p className="mt-3.5 font-mono text-xs text-noite-suave">
       exemplos:{' '}
       {ids.map((id, i) => {
-        const p = projects.find((x) => x.id === id);
+        const p = [...projects, ...deliveries].find((x) => x.id === id);
         return (
           <span key={id}>
             {i > 0 && ' · '}
@@ -53,7 +53,7 @@ export default function Services() {
 
   return (
     <section id="servicos" aria-labelledby="servicos-titulo" className="secao pt-24 md:pt-32 lg:pt-40">
-      <SectionTitle id="servicos-titulo" numero="02" rotulo="Serviços">
+      <SectionTitle id="servicos-titulo" numero="03" rotulo="Serviços">
         <Suave>O que</Suave>{' '}
         <br />
         desenvolvo<Acento>.</Acento>

@@ -1,5 +1,6 @@
 import Hero from './components/Hero';
 import Projects from './components/Projects';
+import Delivery from './components/Delivery';
 import Stack from './components/Stack';
 import Process from './components/Process';
 import Services from './components/Services';
@@ -19,6 +20,7 @@ export default function App() {
       <main id="conteudo">
         <Hero />
         <Projects />
+        <Delivery />
         <Stack />
         <Services />
         <Process />
