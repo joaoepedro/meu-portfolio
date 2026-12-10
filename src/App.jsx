@@ -1,9 +1,10 @@
+import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Delivery from './components/Delivery';
-import Stack from './components/Stack';
 import Process from './components/Process';
 import Services from './components/Services';
+import Faq from './components/Faq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -16,14 +17,14 @@ export default function App() {
       >
         Pular para o conteúdo
       </a>
-      {/* Sem menu de navegação: a direção "4.2a revisada" tira o menu do topo */}
+      <Navbar />
       <main id="conteudo">
         <Hero />
         <Projects />
         <Delivery />
-        <Stack />
         <Services />
         <Process />
+        <Faq />
         <Contact />
       </main>
       <Footer />

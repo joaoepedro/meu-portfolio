@@ -7,7 +7,7 @@ export const whatsappCom = (mensagem) =>
   `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
 
 export const links = {
-  whatsapp: whatsappCom('Olá, João! Vi seu portfólio e quero conversar sobre um projeto.'),
+  whatsapp: whatsappCom('Olá, João! Vi seu site e quero mais clientes para o meu negócio.'),
   instagram: 'https://www.instagram.com/odevjp/',
   instagramArroba: '@odevjp',
 };

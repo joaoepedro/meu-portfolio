@@ -23,7 +23,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 5.5rem; /* o menu fixo não cobre o título da seção */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -142,8 +142,8 @@ body {
 }
 
 /* ============================================================
-   Como trabalho: as oito etapas acendem uma por vez (ciclo de 8s).
-   Cada card recebe --atraso (0s, 1s, 2s...). Só anima transform e opacity.
+   Como trabalho: as quatro etapas acendem uma por vez (ciclo de 8s, 2s cada).
+   Cada card recebe --atraso (0s, 2s, 4s, 6s). Só anima transform e opacity.
    ============================================================ */
 .passo { position: relative; animation: passo-sobe 8s ease infinite var(--atraso, 0s); }
 .passo::before,
@@ -172,24 +172,19 @@ body {
   .passo[data-ativo] { transform: translateY(-4px); }
   .passo[data-ativo]::before, .passo[data-ativo]::after, .passo[data-ativo] .passo-ponto { opacity: 1; }
 }
-.anel-lighthouse { animation: anel-lighthouse 4s ease-out infinite alternate; }
 
 /* fora da tela, a seção fica parada */
-.processo:not([data-visivel]) :is(.passo, .passo-ponto, .anel-lighthouse),
+.processo:not([data-visivel]) :is(.passo, .passo-ponto),
 .processo:not([data-visivel]) .passo::before,
 .processo:not([data-visivel]) .passo::after { animation-play-state: paused; }
 
 @keyframes passo-sobe {
-  0%, 11% { transform: translateY(-4px); }
-  14%, 100% { transform: none; }
+  0%, 22% { transform: translateY(-4px); }
+  26%, 100% { transform: none; }
 }
 @keyframes passo-acende {
-  0%, 11% { opacity: 1; }
-  14%, 100% { opacity: 0; }
-}
-@keyframes anel-lighthouse {
-  0%, 20% { stroke-dashoffset: 182; }
-  60%, 100% { stroke-dashoffset: 0; }
+  0%, 22% { opacity: 1; }
+  26%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,7 +196,7 @@ body {
   .dica-mouse, .dica-toque { display: none; }
 
   .brilho::after, .cursor-piscando,
-  .passo, .passo::before, .passo::after, .passo-ponto, .anel-lighthouse { animation: none; }
+  .passo, .passo::before, .passo::after, .passo-ponto { animation: none; }
   .passo, .passo::before, .passo::after, .passo-ponto, .passo-progresso { transition: none; }
 
   /* a faixa para e quebra em linhas */
@@ -211,65 +206,162 @@ body {
 }
 
 /* ============================================================
-   Hero — título que se reescreve (direção "4.2a revisada")
-   Ciclo de 12,5s: cada palavra tem 2,5s (digita em ~0,9s, fica, apaga).
-   Só anima opacity, transform e a largura do texto.
-   A palavra é desenhada pelo ::before (attr), então o HTML do <h1>
-   só tem a frase final, sem as palavras animadas.
+   Hero — "Mais clientes para o seu ___" + celular de notificações
+   Celular: texto, celular (cortado embaixo, some num degradê) e botão.
+   A partir de 860px: texto e botão à esquerda, celular à direita,
+   saindo pela régua de baixo do hero.
+   --fw = largura do celular. A palavra e as notificações vêm de
+   components/Hero.jsx; aqui ficam só tamanhos, posições e transições.
    ============================================================ */
+.hero { --fw: min(250px, 64vw); }
 
-.hero-palavra {
-  --cursor: 3px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: inline-block;
-  box-sizing: content-box;
-  max-width: 0;
-  padding-right: calc(4px + var(--cursor)); /* espaço + cursor */
-  overflow: hidden;
-  white-space: nowrap;
-  color: var(--color-acento);
-  opacity: 0;
-  animation: hero-palavra 12.5s steps(9, end) infinite;
-  animation-delay: calc(var(--i) * 2.5s - 12.5s);
+/* duas linhas em qualquer tela: "Mais clientes para o seu" ocupa ~9,4em,
+   então a fonte é a largura disponível ÷ 9,7 */
+.hero-titulo { font-size: min(104px, calc((100vw - 40px) / 9.7)); }
+
+.hero-palco {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding-top: clamp(28px, 6svh, 64px);
 }
-.hero-palavra::before { content: attr(data-palavra); }
-.hero-palavra::after {
-  content: "";
+
+/* ponto de luz atrás da palavra: degradê que termina dentro da caixa (sem bordas retas) */
+.hero-luz {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--cursor);
-  background: currentColor;
+  left: -1.7em;
+  top: -2.1em;
+  width: 6.2em;
+  height: 5.2em;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--color-luz), transparent);
+  animation: hero-luz 4s ease-in-out infinite alternate;
+}
+
+.hero-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.8em;
+  margin-left: 4px;
+  vertical-align: -0.04em;
+  background: var(--color-acento);
   animation: hero-cursor 1s step-end infinite;
 }
 
-.hero-legenda {
-  position: absolute;
-  top: 0;
-  left: 0;
-  white-space: nowrap;
-  opacity: 0;
-  animation: hero-legenda 12.5s ease infinite;
-  animation-delay: calc(var(--i) * 2.5s - 12.5s);
+/* área do celular: corta só embaixo (clip-path) */
+.hero-fone-area {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 170px;
+  max-height: calc(var(--fw) * 1.73);
+  margin-top: 24px;
+  clip-path: inset(-200px -200px 0 -200px);
 }
-
-/* um único ponto de luz, parado, que acende a cada troca */
-.hero-luz {
+.hero-fone-area::after {
+  content: "";
   position: absolute;
-  left: -1.8em;
-  top: -2.2em;
-  width: 6.8em;
-  height: 5.6em;
-  z-index: -1;
+  inset: auto -20px 0;
+  height: 64px;
+  background: linear-gradient(transparent, var(--color-noite));
   pointer-events: none;
-  background: radial-gradient(circle at 42% 50%, var(--color-luz), transparent 58%);
-  animation: hero-luz 2.5s ease-out infinite;
 }
 
-/* o ponto do "jotap." brilha no mesmo ritmo */
+.hero-fone {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: var(--fw);
+  aspect-ratio: 9 / 19.5;
+  container-type: inline-size;
+  padding: calc(var(--fw) * 0.032);
+  border: 1px solid #3a363b;
+  border-radius: calc(var(--fw) * 0.15);
+  background: #0a090b;
+  box-shadow: inset 0 0 0 calc(var(--fw) * 0.012) #1b191d;
+}
+.hero-tela {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12cqw;
+  background:
+    radial-gradient(120% 70% at 25% 8%, rgba(228, 83, 47, 0.42), transparent 62%),
+    radial-gradient(90% 60% at 100% 60%, rgba(163, 156, 144, 0.14), transparent 70%),
+    #151317;
+}
+.hero-ilha {
+  position: absolute;
+  left: 50%;
+  top: 3.2cqw;
+  width: 30cqw;
+  height: 8.6cqw;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #000;
+}
+.hero-status { position: absolute; right: 7cqw; top: 4.6cqw; display: flex; gap: 1.6cqw; align-items: center; }
+.hero-status svg { display: block; width: 5.4cqw; height: auto; }
+.hero-data {
+  position: absolute;
+  inset: 17cqw 0 auto;
+  text-align: center;
+  font-size: 4.6cqw;
+  font-weight: 500;
+  color: rgba(239, 232, 220, 0.8);
+}
+.hero-relogio {
+  position: absolute;
+  inset: 22cqw 0 auto;
+  text-align: center;
+  font-family: var(--font-titulo);
+  font-size: 21cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* notificações: cada uma desce um "degrau" (--n) quando chega outra por cima */
+.hero-lista { position: absolute; inset: 50cqw 4cqw 0; }
+.hero-notif {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 21.5cqw;
+  display: grid;
+  grid-template-columns: 10cqw minmax(0, 1fr);
+  gap: 3cqw;
+  align-items: center;
+  padding: 3.2cqw 3.6cqw;
+  border: 1px solid rgba(239, 232, 220, 0.08);
+  border-radius: 6cqw;
+  background: rgba(239, 232, 220, 0.11);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateY(calc(var(--n) * 24cqw));
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
+  animation: hero-notif-entra 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-notif-sai { opacity: 0; }
+.hero-notif-ic { display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 2.6cqw; }
+.hero-notif-ic svg { width: 60%; height: 60%; }
+.hero-notif-cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  font-size: 3.3cqw;
+  line-height: 1.2;
+  color: rgba(239, 232, 220, 0.62);
+}
+.hero-notif-tit,
+.hero-notif-txt { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.25; }
+.hero-notif-tit { font-size: 4.1cqw; font-weight: 600; }
+.hero-notif-txt { font-size: 3.8cqw; color: rgba(239, 232, 220, 0.78); }
+
+/* o ponto do "jotap." brilha devagar */
 .hero-ponto {
   position: relative;
   display: inline-block;
@@ -290,48 +382,62 @@ body {
 }
 
 @media (min-width: 48rem) {
-  .hero-palavra { --cursor: 4px; padding-right: calc(6px + var(--cursor)); }
-  .hero-luz { left: -1.44em; top: -1.63em; width: 5.38em; height: 4.23em; }
+  .hero-titulo { font-size: min(104px, calc((100vw - 80px) / 9.7)); }
+  .hero-cursor { width: 4px; }
   .hero-ponto { width: 9px; height: 9px; }
   .hero-ponto::after { box-shadow: 0 0 14px 4px rgba(228, 83, 47, 0.6); }
 }
 
-@keyframes hero-palavra {
-  0% { max-width: 0; opacity: 1; }
-  7%, 15% { max-width: 7em; opacity: 1; }
-  19% { max-width: 0; opacity: 1; }
-  19.5%, 100% { max-width: 0; opacity: 0; }
+/* a partir de 860px: duas colunas; o celular também encolhe em telas baixas */
+@media (min-width: 53.75rem) {
+  .hero { --fw: min(clamp(220px, 23vw, 320px), calc((100svh - 200px) / 1.73)); }
+  .hero-titulo { font-size: min(68px, calc((100vw - 80px - var(--fw) - 88px) / 9.7)); }
+  /* texto e celular formam um bloco só, centralizado: não ficam colados nos cantos */
+  .hero-palco {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: center;
+    column-gap: 48px;
+    padding-top: 0;
+  }
+  .hero-texto { align-self: center; padding-bottom: 24px; }
+  .hero-fone-area {
+    flex: none;
+    align-self: end;
+    width: calc(var(--fw) + 40px);
+    height: calc(var(--fw) * 1.73);
+    max-height: none;
+    margin-top: 40px;
+  }
+  .hero-fone-area::after { height: 36px; }
 }
+@media (min-width: 64rem) {
+  .hero-titulo { font-size: min(72px, calc((min(100vw, 1440px) - 128px - var(--fw) - 96px) / 9.7)); }
+  .hero-palco { column-gap: clamp(56px, 7vw, 120px); }
+}
+
 @keyframes hero-cursor {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
-@keyframes hero-legenda {
-  0%, 2% { opacity: 0; transform: translateY(6px); }
-  7%, 16% { opacity: 1; transform: none; }
-  19%, 100% { opacity: 0; transform: translateY(-6px); }
-}
 @keyframes hero-luz {
-  0% { opacity: 0.55; transform: scale(0.92); }
-  9% { opacity: 1; transform: scale(1); }
-  20%, 100% { opacity: 0.55; transform: scale(0.92); }
+  from { opacity: 0.7; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes hero-brilho {
   0% { opacity: 0; transform: scale(0.6); }
   9% { opacity: 1; transform: scale(1); }
   20%, 100% { opacity: 0; transform: scale(0.6); }
 }
+@keyframes hero-notif-entra {
+  from { opacity: 0; translate: 0 -12cqw; scale: 0.94; }
+}
 
-/* "Reduzir movimento": direto "cliente." e "o seu negócio", sem cursor nem pulsar.
-   As palavras inativas somem de verdade (nenhum display inline brigando com esta regra). */
+/* "Reduzir movimento": palavra final e notificações paradas (o Hero.jsx já não anima) */
 @media (prefers-reduced-motion: reduce) {
-  .hero-palavra,
-  .hero-legenda,
   .hero-luz,
-  .hero-ponto::after { animation: none; }
-  .hero-palavra:not(.hero-final),
-  .hero-legenda:not(.hero-final) { display: none; }
-  .hero-palavra.hero-final { max-width: none; padding-right: 0; opacity: 1; }
-  .hero-palavra::after { display: none; }
-  .hero-legenda.hero-final { opacity: 1; transform: none; }
+  .hero-ponto::after,
+  .hero-notif { animation: none; }
+  .hero-notif { transition: none; }
+  .hero-cursor { display: none; }
 }

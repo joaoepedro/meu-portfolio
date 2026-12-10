@@ -13,7 +13,7 @@ const SEGUNDOS_POR_TELA = 1.5;
  * 01 · Vitrine de landing pages
  * Computador e tablet: projeto em destaque + grade, com o convite no fim.
  * Celular: carrossel com rolagem horizontal dos projetos publicados e,
- * embaixo, o card "A sua página pode ser a próxima".
+ * embaixo, o card "O próximo pode ser o seu".
  * Cada projeto aparece numa janela de navegador com o print da página inteira:
  * mouse em cima (ou foco pelo teclado) rola a tela; sem mouse, rola sozinha
  * quando o card está visível.
@@ -40,9 +40,9 @@ export default function Projects() {
         numero="01"
         rotulo="Vitrine"
       >
-        <Suave>Vitrine de</Suave>{' '}
+        <Suave>Veja como ficaria</Suave>{' '}
         <br />
-        landing pages<Acento>.</Acento>
+        no seu negócio<Acento>.</Acento>
       </SectionTitle>
 
       <ul
@@ -180,7 +180,7 @@ export function ProjectCard({
 }
 
 /** Janela de navegador com o print da página inteira, que rola no hover. */
-function BrowserFrame({ project, featured }) {
+export function BrowserFrame({ project, featured }) {
   const ref = useRef(null);
   const [duracao, setDuracao] = useState(15);
   const [rolando, setRolando] = useState(false);
@@ -275,10 +275,10 @@ function CtaCard() {
           Próxima da vitrine
         </p>
         <h3 className="mt-4 font-titulo text-[38px] leading-[0.95] font-semibold tracking-[-0.05em] md:mt-[18px] md:text-[44px]">
-          <Suave>A sua página pode ser a</Suave> <Acento>próxima.</Acento>
+          <Suave>O próximo pode ser o</Suave> <Acento>seu.</Acento>
         </h3>
         <p className="mt-4 text-[15px] leading-[1.55] text-noite-suave md:mt-[18px]">
-          Me conte sobre o seu negócio e eu mostro como ficaria uma landing page feita para vender o que você vende.
+          Me conte como funciona o seu negócio e eu mostro como ficaria uma página feita para vender o que você vende.
         </p>
       </div>
       <a

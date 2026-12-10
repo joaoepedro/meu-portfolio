@@ -1,40 +1,35 @@
-// Seção "O que desenvolvo": cada serviço responde a um objetivo do cliente.
+// Seção "O que eu resolvo": cada serviço responde a um objetivo do cliente ("Você quer…").
+// A ordem importa: primeiro o que serve a qualquer negócio local (Google), depois o delivery
+// e, por último, o que depende de anúncio (landing page).
 // exemplos: ids de projetos das vitrines (projects e deliveries em data/projects.js), mostrados como link
 // para a página no ar. Texto solto (sem id correspondente) aparece sem link.
 export const services = [
   {
-    objetivo: 'vender mais com anúncio',
-    titulo: 'Landing page',
+    objetivo: 'ser encontrado no Google',
+    titulo: 'Site + Google Meu Negócio',
     texto:
-      'Uma página com um objetivo só, que transforma o clique em conversa no WhatsApp, orçamento ou venda. Com copy de venda, Pixel e GA4 e os leads caindo na planilha.',
-    exemplos: ['mimo-doceria', 'econowatt'],
+      'Quando alguém da sua cidade pesquisa o que você faz, os primeiros do mapa levam o cliente. Eu monto o seu site e deixo o seu Google Meu Negócio completo: categorias, serviços, fotos, horários, WhatsApp e um jeito fácil de pedir avaliações. Para você ter mais chances de aparecer e ser escolhido.',
+    exemplos: ['raiz-odontologia'],
   },
   {
-    objetivo: 'receber pedidos sem comissão de app',
+    objetivo: 'parar de pagar comissão ao app de delivery',
     titulo: 'Delivery próprio',
     texto:
-      'O cliente monta o pedido no carrinho, paga por Pix ou cartão no próprio site e o pedido chega pronto no seu WhatsApp. Com painel para acompanhar os pedidos e controlar os itens do cardápio.',
+      'O iFood fica com 12% a 23% de cada pedido. No seu delivery próprio, o cliente monta o pedido, paga por Pix ou cartão e o pedido chega pronto no seu WhatsApp, sem comissão por pedido. Use o iFood para ser descoberto e o seu site para o cliente que volta.',
     exemplos: ['fouet-studio'],
   },
   {
-    objetivo: 'ser encontrado no Google',
-    titulo: 'Site para negócio local',
+    objetivo: 'que o anúncio vire venda',
+    titulo: 'Landing page',
     texto:
-      'Serviços, horários, mapa, avaliações, WhatsApp e redes num lugar só, feito para aparecer quando alguém da sua cidade procura o que você faz.',
-    exemplos: ['raiz-odontologia'],
+      'Seu anúncio traz a visita. A página traz o cliente. Um objetivo só: transformar o clique em conversa no WhatsApp, agendamento ou venda, com Pixel e GA4 para você saber de onde vem cada cliente.',
+    exemplos: ['mimo-doceria', 'econowatt'],
   },
   {
     objetivo: 'responder todo mundo no WhatsApp',
     titulo: 'Atendimento com IA',
     texto:
-      'Um assistente que conhece o seu negócio: tira dúvidas, passa preços e horários, agenda e chama você quando a conversa pede.',
+      'Um assistente que conhece o seu negócio: responde preço, horário e endereço na hora, agenda e chama você quando a conversa pede uma pessoa. Inclusive às 23h de sábado.',
     exemplos: [],
-  },
-  {
-    objetivo: 'uma marca com cara profissional',
-    titulo: 'Identidade visual e web design',
-    texto:
-      'Logo, cores, fontes e o visual de cada tela, aprovados antes do código, para a marca ter a mesma cara no site, no Instagram e no cartão.',
-    exemplos: ['econowatt', 'este portfólio'],
   },
 ];
