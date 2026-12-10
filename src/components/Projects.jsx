@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '../data/projects';
 import { whatsappCom } from '../data/links';
+import { Balao } from './Icones';
 import SectionTitle, { Suave, Acento } from './SectionTitle';
 import Reveal from './Reveal';
 import useCelular from './useCelular';
@@ -10,7 +11,7 @@ import useCelular from './useCelular';
 const SEGUNDOS_POR_TELA = 1.5;
 
 /*
- * 01 · Vitrine de landing pages
+ * 01 · Vitrine ("Veja como ficaria no seu negócio")
  * Computador e tablet: projeto em destaque + grade, com o convite no fim.
  * Celular: carrossel com rolagem horizontal dos projetos publicados e,
  * embaixo, o card "O próximo pode ser o seu".
@@ -99,20 +100,10 @@ export default function Projects() {
   );
 }
 
-
-/**
- * Card de um projeto (também usado na vitrine de delivery próprio, em Delivery.jsx).
- * mensagem: texto do WhatsApp do botão "Quero…"; selo: rótulo acima da categoria no card em destaque.
- */
-export function ProjectCard({
-  project,
-  featured = false,
-  mensagem,
-  rotuloQuero = 'Quero uma assim',
-  selo = 'Em destaque',
-}) {
+/** Card de um projeto da vitrine (o primeiro, "featured", é o card grande em destaque). */
+function ProjectCard({ project, featured = false }) {
   const quero = whatsappCom(
-    mensagem ?? `Olá, João! Vi o projeto ${project.name} no seu portfólio e quero uma página assim para o meu negócio.`,
+    `Olá, João! Vi o projeto ${project.name} no seu site e quero uma página assim para o meu negócio.`,
   );
 
   return (
@@ -127,10 +118,10 @@ export function ProjectCard({
       </div>
 
       <div className={`flex flex-1 flex-col px-5 pt-5 pb-[22px] md:px-6 md:pt-[22px] md:pb-6 ${featured ? 'lg:px-11 lg:py-10' : ''}`}>
-        {featured && selo && (
+        {featured && (
           <p className="mb-3 inline-flex items-center gap-2.5 font-mono text-[10.5px] tracking-[0.14em] uppercase md:mb-[18px] md:text-[11px]">
             <span aria-hidden="true" className="brilho relative h-[7px] w-[7px] rounded-full bg-acento" />
-            {selo}
+            Em destaque
           </p>
         )}
         <p className="font-mono text-[10.5px] tracking-[0.14em] text-noite-suave uppercase md:text-[11px]">{project.category}</p>
@@ -170,7 +161,7 @@ export function ProjectCard({
             rel="noopener noreferrer"
             className="inline-flex h-[46px] items-center justify-center rounded-full border border-noite-suave px-3 whitespace-nowrap md:px-[18px] text-sm font-semibold transition-colors hover:bg-noite-texto hover:text-noite md:h-11"
           >
-            {rotuloQuero}
+            Quero uma assim
             <span className="sr-only"> (abre o WhatsApp)</span>
           </a>
         </div>
@@ -179,7 +170,7 @@ export function ProjectCard({
   );
 }
 
-/** Janela de navegador com o print da página inteira, que rola no hover. */
+/** Janela de navegador com o print da página inteira, que rola no hover (também usada em Delivery.jsx). */
 export function BrowserFrame({ project, featured }) {
   const ref = useRef(null);
   const [duracao, setDuracao] = useState(15);
@@ -283,7 +274,7 @@ function CtaCard() {
       </div>
       <a
         href={whatsappCom(
-          'Olá, João! Vi a vitrine de landing pages no seu portfólio e quero uma página para o meu negócio.',
+          'Olá, João! Vi os projetos no seu site e quero uma página para o meu negócio.',
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -294,23 +285,5 @@ function CtaCard() {
         <span className="sr-only"> (abre o WhatsApp)</span>
       </a>
     </Reveal>
-  );
-}
-
-export function Balao({ size = 16 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
-    </svg>
   );
 }

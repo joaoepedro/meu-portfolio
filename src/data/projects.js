@@ -1,4 +1,4 @@
-// Projetos exibidos na "Vitrine de landing pages" (seção Projetos).
+// Projetos da vitrine (seção 01, "Veja como ficaria no seu negócio").
 // O primeiro da lista aparece em destaque (card grande).
 //
 // Imagens: print da PÁGINA INTEIRA no computador (1440px de largura),
@@ -45,8 +45,8 @@ export const projects = [
     },
 ];
 
-// Projetos exibidos na "Vitrine de delivery próprio" (seção Delivery).
-// Mesmas regras de imagem e url da lista acima. O primeiro aparece em destaque.
+// Demonstração da seção Delivery próprio: aparece o primeiro publicado da lista.
+// Mesmas regras de imagem e url da lista acima.
 // imageCelular (opcional): print da página inteira no celular (390px de largura),
 // salvo como public/projetos/<imageCelular>-pagina-celular.jpg. No celular, o card
 // mostra esse print numa tela em pé (3:4) no lugar do print do computador.

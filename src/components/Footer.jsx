@@ -1,6 +1,6 @@
 import { links } from '../data/links';
 
-/* Rodapé: fecha a "contracapa" do contato e a moldura editorial aberta no hero. */
+/* Rodapé: assinatura e, no computador, atalhos para WhatsApp, Instagram e o topo. */
 export default function Footer() {
   const link = 'inline-flex min-h-11 items-center transition-colors hover:text-noite-texto';
   return (

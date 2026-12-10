@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { links } from '../data/links';
 import { roteiro } from '../data/hero';
+import { Balao } from './Icones';
 
 /**
- * Hero — "Mais clientes para o seu ___" + o celular de notificações
- * (protótipo em docs/refatoracao/hero-prototipo-notificacoes.html).
+ * Hero — "Mais clientes para o seu ___" + o celular de notificações.
  * A palavra do título é digitada e apagada; a cada palavra, duas notificações
  * caem na tela de bloqueio do celular e o relógio avança, como um dia do negócio.
  * Celular: texto, celular (cortado embaixo) e botão, empilhados.
@@ -51,9 +51,7 @@ function BotaoWhats({ className = '' }) {
       rel="noopener noreferrer"
       className={`flex h-14 items-center justify-center gap-2.5 rounded-full bg-noite-texto px-[30px] text-[15px] font-semibold text-noite transition-opacity hover:opacity-85 ${className}`}
     >
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
-      </svg>
+      <Balao size={17} />
       Quero mais clientes
       <span className="sr-only"> (abre o WhatsApp)</span>
     </a>

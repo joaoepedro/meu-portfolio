@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { links } from '../data/links';
+import { Balao } from './Icones';
 
 /*
  * Menu fixo no topo. Em cima do hero fica transparente; ao rolar, ganha fundo
@@ -14,16 +15,12 @@ const itens = [
   { id: 'duvidas', nome: 'Dúvidas' },
 ];
 
-const Balao = ({ size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
-  </svg>
-);
-
 export default function Navbar() {
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
   const [atual, setAtual] = useState(null);
+  const botaoMenu = useRef(null);
+  const painel = useRef(null);
 
   // fundo só depois de sair do topo
   useEffect(() => {
@@ -49,10 +46,16 @@ export default function Navbar() {
     return () => obs.disconnect();
   }, [atual]);
 
-  // menu aberto: trava a rolagem da página e fecha com Esc ou ao ir para o computador
+  // menu aberto: foco no primeiro link, trava a rolagem da página e fecha com Esc
+  // (o foco volta para o botão "Menu") ou ao ir para o computador
   useEffect(() => {
     if (!aberto) return undefined;
-    const fechar = (e) => e.key === 'Escape' && setAberto(false);
+    painel.current?.querySelector('a')?.focus();
+    const fechar = (e) => {
+      if (e.key !== 'Escape') return;
+      setAberto(false);
+      botaoMenu.current?.focus();
+    };
     const telaGrande = window.matchMedia('(min-width: 900px)');
     const aoMudar = () => telaGrande.matches && setAberto(false);
     document.documentElement.style.overflow = 'hidden';
@@ -116,6 +119,7 @@ export default function Navbar() {
             <span className="sr-only"> no WhatsApp (abre o WhatsApp)</span>
           </a>
           <button
+            ref={botaoMenu}
             type="button"
             aria-expanded={aberto}
             aria-controls="menu-celular"
@@ -134,6 +138,7 @@ export default function Navbar() {
       {/* celular: lista em tela cheia */}
       <div
         id="menu-celular"
+        ref={painel}
         hidden={!aberto}
         className="h-[calc(100svh-4rem)] overflow-y-auto bg-noite px-5 pt-6 pb-10 md:h-[calc(100svh-72px)] md:px-10 min-[900px]:hidden"
       >

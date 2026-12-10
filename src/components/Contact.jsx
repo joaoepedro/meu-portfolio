@@ -1,32 +1,11 @@
 import { links } from '../data/links';
 import Reveal from './Reveal';
 import { Suave, Acento } from './SectionTitle';
-import { Balao } from './Projects';
-
-export function IconeInstagram({ size = 17 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-    </svg>
-  );
-}
+import { Balao, IconeInstagram } from './Icones';
 
 /*
- * Contato — fecha a página sem régua nem rótulos: a luz laranja solta,
- * o "jotap." grande com o ponto aceso e os dois caminhos (WhatsApp e Instagram).
- * O rodapé (Footer.jsx) vem logo abaixo e fecha a moldura.
+ * Contato — fecha a página: a luz laranja, o "jotap." grande com o ponto aceso,
+ * a chamada final e os dois caminhos (WhatsApp e Instagram).
  */
 export default function Contact() {
   const botao =

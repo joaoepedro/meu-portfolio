@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Identidade visual — "Noite de revista" (direção 4.2a revisada)
+   Identidade visual — "Noite de revista"
    Os tokens abaixo viram classes do Tailwind:
    bg-noite, text-noite-suave, text-acento, font-titulo, font-mono...
    ============================================================ */
@@ -69,7 +69,7 @@ body {
   .rotulo { font-size: 12px; letter-spacing: 0.24em; }
 }
 
-/* ponto de luz num canto (convite da vitrine, contato) */
+/* ponto de luz num canto (convite no fim da vitrine) */
 .luz-canto {
   background: radial-gradient(circle at 85% 0%, rgba(228, 83, 47, 0.3), transparent 55%), var(--color-noite);
 }
@@ -133,15 +133,6 @@ body {
 .cursor-piscando { animation: hero-cursor 1s step-end infinite; }
 
 /* ============================================================
-   Faixa das tecnologias
-   ============================================================ */
-.esteira { animation: esteira 40s linear infinite; }
-@keyframes esteira {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* ============================================================
    Como trabalho: as quatro etapas acendem uma por vez (ciclo de 8s, 2s cada).
    Cada card recebe --atraso (0s, 2s, 4s, 6s). Só anima transform e opacity.
    ============================================================ */
@@ -198,11 +189,6 @@ body {
   .brilho::after, .cursor-piscando,
   .passo, .passo::before, .passo::after, .passo-ponto { animation: none; }
   .passo, .passo::before, .passo::after, .passo-ponto, .passo-progresso { transition: none; }
-
-  /* a faixa para e quebra em linhas */
-  .esteira { animation: none; width: auto; }
-  .esteira > ul:first-child { flex-wrap: wrap; white-space: normal; row-gap: 0.75rem; }
-  .esteira-copia { display: none; }
 }
 
 /* ============================================================
@@ -388,9 +374,10 @@ body {
   .hero-ponto::after { box-shadow: 0 0 14px 4px rgba(228, 83, 47, 0.6); }
 }
 
-/* a partir de 860px: duas colunas; o celular também encolhe em telas baixas */
+/* a partir de 860px: duas colunas; o celular também encolhe em telas baixas.
+   Em monitores muito altos, o hero para em 1000px para texto e celular não se afastarem */
 @media (min-width: 53.75rem) {
-  .hero { --fw: min(clamp(220px, 23vw, 320px), calc((100svh - 200px) / 1.73)); }
+  .hero { --fw: min(clamp(220px, 23vw, 320px), calc((min(100svh, 1000px) - 200px) / 1.73)); max-height: 1000px; }
   .hero-titulo { font-size: min(68px, calc((100vw - 80px - var(--fw) - 88px) / 9.7)); }
   /* texto e celular formam um bloco só, centralizado: não ficam colados nos cantos */
   .hero-palco {
